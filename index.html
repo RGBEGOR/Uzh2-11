@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>История развития идеи гражданского общества (Узбекистан)</title>
+  <link rel="shortcut icon" href="img/ico.png" type="image/png">
+  <style>
+    :root{
+      --bg: #0f1b2b;        /* фон страницы */
+      --card: #13243a;      /* фон карточек/контейнера */
+      --text: #eaf0f8;      /* основной текст */
+      --muted: #b7c3d6;     /* подписи/вторичный текст */
+      --gold: #d4af37;      /* акцент */
+      --shadow: 0 8px 22px rgba(0,0,0,.35);
+      --good: #51d68a;
+      --bad: #ff6b6b;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; padding: 0;
+      background: url('./img/BG.png') no-repeat center/cover fixed;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background-color: var(--bg);
+      color: #fff; padding: 20px; text-align: center; margin-bottom: 20px;
+      border-bottom: 1px solid rgba(212,175,55,.35);
+      position: sticky; top: 0; z-index: 5;
+    }
+    header img { width: 65px; margin-right: 10px; vertical-align: middle; }
+    header h1 { display: inline-block; font-size: 22px; margin: 0; line-height: 1.25; }
+
+    .container { padding: 20px; max-width: 900px; margin: 0 auto; background: var(--card);
+      border-radius: 10px; box-shadow: var(--shadow); }
+
+    p { font-size: 18px; color: var(--text); line-height: 1.6; }
+    ul { margin-left: 20px; font-size: 18px; }
+    ul li { margin: 6px 0; }
+
+    h2 { color: #fff; margin-top: 20px; font-size: 25px; position: relative; }
+    h2::after{ content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); border-radius:999px; }
+
+    .image-container { text-align: center; margin: 16px 0; }
+    .image-container img { max-width: 100%; height: auto; border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+    .image-container img:hover { transform: scale(1.04); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45); }
+    .image-container .caption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    @media (max-width: 880px){ .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { background:#0f2136; border:1px solid rgba(212,175,55,.18); border-radius:12px; padding:14px; }
+
+    .callout{
+      border:1px solid rgba(212,175,55,.35);
+      background:#0a1524;
+      border-left:4px solid var(--gold);
+      border-radius:10px;
+      padding:12px 14px;
+      margin:12px 0;
+    }
+    .callout h3{ margin:0 0 6px 0; font-size:18px; color:var(--gold); letter-spacing:.3px; }
+    .muted{ color: var(--muted); font-size: 16px; }
+    .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background:#0a1524; border:1px solid rgba(212,175,55,.25); padding:2px 6px; border-radius:6px; }
+
+    /* Мини-практикум */
+    .btn{ padding: 10px 14px; background-color: transparent; border-radius: 8px;
+      border: 1px solid var(--gold); color: var(--text); cursor: pointer; transition: .2s ease;
+      display: inline-flex; align-items:center; justify-content:center; white-space: nowrap; }
+    .btn:hover{ background: rgba(212,175,55,.1); transform: translateY(-1px); }
+    .btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+    .form-control{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(212,175,55,.35);
+      background:#0a1524; color:var(--text); }
+    .q-row{ display:grid; grid-template-columns: minmax(0,1fr) auto; gap:10px; align-items:center; }
+    .q-row > *{ min-width: 0; }
+    .q-row-3{ grid-template-columns: repeat(3, minmax(0,1fr)) auto; }
+    .q-feedback{ margin-top:6px; font-size:.95rem; }
+    .ok{ color: var(--good); font-weight:600; }
+    .bad{ color: var(--bad); font-weight:600; }
+    .okfield{ border-color: rgba(81,214,138,.85) !important; box-shadow: 0 0 0 2px rgba(81,214,138,.15) inset; }
+    .badfield{ border-color: rgba(255,107,107,.95) !important; box-shadow: 0 0 0 2px rgba(255,107,107,.15) inset; }
+
+    @media (max-width: 700px){
+      .container{ padding: 16px; }
+      h2{ font-size:22px; }
+      p, ul{ font-size: 17px; }
+      .q-row{ grid-template-columns: 1fr; }
+      .q-row-3{ grid-template-columns: 1fr; }
+      .btn{ width:100%; }
+    }
+
+    footer { text-align: center; padding: 10px; background-color: var(--bg); color: #fff;
+      margin-top: 20px; border-top: 1px solid rgba(212,175,55,.35); }
+
+    /* Плавное появление секций при скролле */
+    section{ will-change: transform, opacity; }
+    .reveal{ opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .6s ease; }
+    .reveal.inview{ opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>2.1-2.2. История развития идеи гражданского общества: местная власть, самоуправление, партии и выборы</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Местные органы государственной власти</h2>
+      <p>В ходе строительства демократического правового государства в Узбекистане важной задачей стало создание представительных органов и органов самоуправления граждан, соответствующих новым условиям. Действующие сейчас местные представительные органы организованы на базе Советов народных депутатов, но отличаются демократической сущностью.</p>
+      <div class="callout">
+        <h3>Запомните!</h3>
+        <p><strong>4 января 1992 года</strong> принят Закон «О реорганизации местных органов власти Республики Узбекистан». Введены <strong>хокимияты</strong> и должность <strong>хокима</strong> как руководителя исполнительной власти.</p>
+        <p>В 1992 году впервые были назначены и утверждены хокимы в Ташкенте и 12 регионах, в 163 сельских и 18 городских районах, а также в 120 городах; созданы их аппараты – хокимияты.</p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K1.png" alt="Заседание хокимията">
+        <div class="caption">Хокимият: исполнительный аппарат на местах</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Кенгаши и разделение властей</h2>
+      <p>Глава XXI Конституции РУз «Основы местной государственной власти» закрепила систему, задачи и порядок создания местных органов власти. Прежние Советы получили название <strong>Кенгашей</strong> народных депутатов.</p>
+      <div class="grid-2">
+        <div class="card">
+          <p><strong>До Конституции:</strong> трёхзвенная система (областные/Ташкентский, районные/городские, сельские/поселковые/аульные Кенгаши).</p>
+          <p><strong>После Конституции:</strong> двухзвенная система (областные/Ташкентский; районные/городские). Нижнее звено упразднено, функции переданы органам самоуправления граждан.</p>
+        </div>
+        <div class="card">
+          <p><strong>Разделение ветвей:</strong> местная власть делится на <em>представительную</em> (Кенгаши) и <em>исполнительную</em> (хоким и аппарат).</p>
+          <p><strong>Сессия</strong> — основная форма работы Кенгашей.</p>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K2.png" alt="Сессия Кенгаша народных депутатов">
+        <div class="caption">Сессия Кенгаша — коллегиальная форма работы</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Представительная и исполнительная власть</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p><strong>Кенгаши народных депутатов</strong> формируются по Закону «О выборах…»: избиратель — с <strong>18 лет</strong>; в областные и Ташкентский город. Кенгаш — до <strong>60</strong> депутатов, в районные/городские — до <strong>30</strong>; срок — <strong>5 лет</strong>.</p>
+        </div>
+        <div class="card">
+          <p><strong>Хоким и хокимият</strong> — исполнительная власть. Срок полномочий хокима — <strong>5 лет</strong> (ст. 101 Конституции).</p>
+          <ul>
+            <li>Областные и Ташкентский хокимы — назначаются и освобождаются <strong>Президентом</strong> РУз.</li>
+            <li>Районные и городские — назначаются хокимом области и утверждаются областным Кенгашем.</li>
+            <li>Хокимы городских районов — назначаются хокимами городов и утверждаются городскими Кенгашами.</li>
+            <li>Города районного подчинения — назначение хокимом района с утверждением районным Кенгашем.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Органы самоуправления граждан (махалли)</h2>
+      <p>Согласно <strong>ст. 105 Конституции</strong>, органами самоуправления являются <strong>сходы граждан</strong> (в посёлках, кишлаках, аулах и городских махаллях), которые на <strong>2,5 года</strong> избирают <strong>председателя (аксакала)</strong> и его советников.</p>
+      <div class="callout">
+        <h3>Запомните!</h3>
+        <ul>
+          <li><strong>1999</strong> — Закон «Об органах самоуправления граждан».</li>
+          <li><strong>2004</strong> — Закон «О выборах председателя (аксакала) схода граждан и его советников».</li>
+          <li><strong>2017</strong> — Указ Президента о совершенствовании института махалли; создан Республиканский кенгаш по координации, расширены функции и введены советники по ключевым направлениям.</li>
+        </ul>
+      </div>
+      <div class="image-container">
+        <img src="./img/K3.png" alt="Сход граждан в махалле">
+        <div class="caption">Сход граждан: базовый институт самоуправления</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Избирательная система</h2>
+      <p>В начале 1990-х сформирована современная избирательная система: Законы «О референдуме РУз» и «О выборах Президента РУз» (<strong>18.11.1991</strong>), далее — «О выборах в Олий Мажлис», «О выборах в областные, районные и городские Кенгаши народных депутатов», «О гарантиях избирательных прав граждан».</p>
+      <div class="card">
+        <ul>
+          <li><strong>ЦИК</strong>: с 1998 г. — независимая временная структура; с <strong>2014</strong> г. — <em>постоянно действующий орган</em>.</li>
+          <li>Право избирать — граждане РУз с <strong>18 лет</strong>; выборы — на основе всеобщего, равного, прямого права при тайном голосовании.</li>
+          <li>Возраст кандидатов: Президент — <strong>35+</strong>; Олий Мажлис — <strong>25+</strong>; Кенгаши — <strong>21+</strong>.</li>
+          <li>Выборы ключевых органов — в <em>первое воскресенье третьей декады декабря</em> года окончания полномочий.</li>
+        </ul>
+      </div>
+      <div class="image-container">
+        <img src="./img/K4.png" alt="Избирательная урна и бюллетень">
+        <div class="caption">Избирательные принципы: всеобщие, равные, прямые выборы при тайном голосовании</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Многопартийность</h2>
+      <p><strong>Многопартийность</strong> — свободная деятельность нескольких политических партий как основа демократического выбора.</p>
+      <div class="grid-2">
+        <div class="card">
+          <p><strong>Первые годы независимости:</strong></p>
+          <ul>
+            <li>НДПУ — <strong>1991</strong>.</li>
+            <li>«Ватан тараккиёти» — <strong>1992</strong>; «Фидокорлар» — <strong>1999</strong> → объединение <strong>2000</strong>.</li>
+            <li>СДП «Адолат» — <strong>1995</strong>.</li>
+            <li>ДП «Миллий тикланиш» — <strong>1995</strong> → объединение с «Фидокорлар» в <strong>2008</strong>.</li>
+            <li>УзЛиДеП — <strong>2003</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p><strong>Правовая база:</strong> Конституция, Законы «О политических партиях», «О финансировании политических партий», и Конституционный закон о роли партий в модернизации управления.</p>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K5.png" alt="Политические партии Узбекистана">
+        <div class="caption">Партии — инструмент представительства интересов различных групп</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Экологическое движение Узбекистана</h2>
+      <div class="card">
+        <ul>
+          <li><strong>2008</strong> — Закон: Законодательная палата — <strong>150 депутатов</strong> (135 избираемых + 15 от Экодвижения по внутреннему съезду).</li>
+          <li>Экодвижение создано в <strong>августе 2008</strong> г.; цели — здоровье населения, охрана ресурсов и соблюдение экозаконов.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>Запомните!</h3>
+        <p><strong>22.12.2017</strong> — предложено <strong>отказаться от квоты</strong> мест для Экодвижения и усиливать конкуренцию через выборы.</p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K6.png" alt="Экологическое движение">
+        <div class="caption">Экологическая повестка — здоровье людей и устойчивое развитие</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Пояснение терминов</h2>
+      <ul>
+        <li><strong>Партия</strong> — политическая организация, представляющая интересы социальных групп.</li>
+        <li><strong>Модернизация</strong> — обновление институтов и технологий на основе новых методов и открытий.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Мини-практикум ===== -->
+    <section id="quiz">
+      <h2>Мини-практикум: нормы права и институты</h2>
+      <div class="card">
+
+        <div class="q-item">
+          <p><strong>1.</strong> Укажите год принятия Закона <span class="kbd">«О реорганизации местных органов власти РУз»</span>:</p>
+          <div class="q-row">
+            <input id="q1" type="text" inputmode="numeric" placeholder="Например: 1992" class="form-control">
+            <button class="btn" onclick="checkQ1()">Проверить</button>
+          </div>
+          <div id="q1fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>2.</strong> Кто назначает хокимов областей и города Ташкента?</p>
+          <div class="q-row">
+            <select id="q2" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="pres">Президент Республики Узбекистан</option>
+              <option value="pm">Премьер-министр Республики Узбекистан</option>
+              <option value="kengash">Сенат Олий Мажлиса</option>
+            </select>
+            <button class="btn" onclick="checkQ2()">Проверить</button>
+          </div>
+          <div id="q2fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>3.</strong> Срок полномочий хокима по Конституции (ст. 101) составляет … лет.</p>
+          <div class="q-row">
+            <input id="q3" type="text" inputmode="numeric" placeholder="Например: 5" class="form-control">
+            <button class="btn" onclick="checkQ3()">Проверить</button>
+          </div>
+          <div id="q3fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>4.</strong> Согласно ст. 105 Конституции, срок избрания <span class="kbd">аксакала</span> и его советников — … года.</p>
+          <div class="q-row">
+            <input id="q4" type="text" inputmode="decimal" placeholder="Например: 2,5" class="form-control">
+            <button class="btn" onclick="checkQ4()">Проверить</button>
+          </div>
+          <div id="q4fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>5.</strong> Сколько депутатов насчитывала Законодательная палата после изменений <span class="kbd">2008</span> года?</p>
+          <div class="q-row">
+            <input id="q5" type="text" inputmode="numeric" placeholder="Например: 150" class="form-control">
+            <button class="btn" onclick="checkQ5()">Проверить</button>
+          </div>
+          <div id="q5fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>6.</strong> Что предложено в Обращении Президента РУз от <span class="kbd">22.12.2017</span> относительно мест Экодвижения в палате?</p>
+          <div class="q-row">
+            <select id="q6" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="keep">Сохранить закреплённые квоты</option>
+              <option value="abolish">Отказаться от квоты и усиливать конкуренцию через выборы</option>
+            </select>
+            <button class="btn" onclick="checkQ6()">Проверить</button>
+          </div>
+          <div id="q6fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <!-- Новый вопрос Q7 -->
+        <div class="q-item">
+          <p><strong>7.</strong> Минимальный возраст кандидатов: <em>Президент</em> — ___ ; <em>Олий Мажлис</em> — ___ ; <em>Кенгаши</em> — ___ .</p>
+          <div class="q-row q-row-3">
+            <input id="q7p" type="text" inputmode="numeric" placeholder="Президент" class="form-control">
+            <input id="q7o" type="text" inputmode="numeric" placeholder="Олий Мажлис" class="form-control">
+            <input id="q7k" type="text" inputmode="numeric" placeholder="Кенгаши" class="form-control">
+            <button class="btn" onclick="checkQ7()">Проверить</button>
+          </div>
+          <div id="q7fb" class="q-feedback"></div>
+        </div>
+
+      </div>
+      <p class="muted" style="margin-top:10px;">Подсказка: разделы «Самоуправление граждан» и «Избирательная система».</p>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2025–2026 Блочный проект GPT/Leader — «Гражданское общество и институты Узбекистана»
+  </footer>
+
+  <script>
+    // ====== Вспомогательные ======
+    function normNum(s){ return (s||'').toString().trim().replace(',', '.'); }
+    function parseIntSafe(s){
+      const n = parseInt((s||'').toString().replace(/[^\d]/g,''),10);
+      return Number.isFinite(n) ? n : null;
+    }
+    function resetFieldStyles(ids){
+      ids.forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.classList.remove('okfield','badfield');
+      });
+    }
+
+    // ====== Проверки мини-практикума ======
+    function checkQ1(){
+      const val = (document.getElementById('q1').value || '').trim();
+      const fb = document.getElementById('q1fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите год.</span>'; return; }
+      if(val === '1992'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Закон принят <strong>4 января 1992 года</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Это начало 1990-х, год — <em>1992</em>.';
+      }
+    }
+
+    function checkQ2(){
+      const val = document.getElementById('q2').value;
+      const fb = document.getElementById('q2fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(val === 'pres'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Областных и Ташкентского хокимов назначает Президент РУз.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Это полномочие Президента РУз.';
+      }
+    }
+
+    function checkQ3(){
+      const val = (document.getElementById('q3').value || '').trim();
+      const fb = document.getElementById('q3fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите число.</span>'; return; }
+      if(val === '5'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Полномочия хокима — <strong>5 лет</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Вспомните ст. 101 Конституции — <em>5 лет</em>.';
+      }
+    }
+
+    function checkQ4(){
+      const raw = normNum(document.getElementById('q4').value);
+      const fb = document.getElementById('q4fb');
+      if(!raw){ fb.innerHTML = '<span class="bad">Введите срок.</span>'; return; }
+      if(raw === '2.5' || raw === '2.5 года' || raw === '2.5 лет' || raw === '2,5' || raw === '2,5 года'){
+        fb.innerHTML = '<span class="ok">Верно!</span> <strong>2,5 года</strong> — срок полномочий аксакала и советников.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подумайте о половине пятилетки (2,5).';
+      }
+    }
+
+    function checkQ5(){
+      const val = (document.getElementById('q5').value || '').trim();
+      const fb = document.getElementById('q5fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Введите число.</span>'; return; }
+      if(val === '150'){
+        fb.innerHTML = '<span class="ok">Верно!</span> 150 депутатов (135 избираемых + 15 от Экодвижения по нормам 2008 г.).';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> После 2008 года — <em>150</em>.';
+      }
+    }
+
+    function checkQ6(){
+      const val = document.getElementById('q6').value;
+      const fb = document.getElementById('q6fb');
+      if(!val){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(val === 'abolish'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Предложено отменить квоту Экодвижения и усиливать конкуренцию через выборы.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Речь шла именно об отказе от квоты.';
+      }
+    }
+
+    function checkQ7(){
+      const ids = ['q7p','q7o','q7k'];
+      resetFieldStyles(ids);
+      const p = parseIntSafe(document.getElementById('q7p').value);
+      const o = parseIntSafe(document.getElementById('q7o').value);
+      const k = parseIntSafe(document.getElementById('q7k').value);
+      const fb = document.getElementById('q7fb');
+      if(p===null || o===null || k===null){
+        fb.innerHTML = '<span class="bad">Заполните все три поля числами.</span>';
+        return;
+      }
+      // Подсветка по каждому полю
+      const elP = document.getElementById('q7p');
+      const elO = document.getElementById('q7o');
+      const elK = document.getElementById('q7k');
+      if(p===35){ elP.classList.add('okfield'); } else { elP.classList.add('badfield'); }
+      if(o===25){ elO.classList.add('okfield'); } else { elO.classList.add('badfield'); }
+      if(k===21){ elK.classList.add('okfield'); } else { elK.classList.add('badfield'); }
+
+      if(p===35 && o===25 && k===21){
+        fb.innerHTML = '<span class="ok">Верно!</span> Минимальные возраста: Президент — <strong>35</strong>, Олий Мажлис — <strong>25</strong>, Кенгаши — <strong>21</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Проверьте поля с красной рамкой.</span> Подсказка: 35 / 25 / 21.';
+      }
+    }
+
+    // Плавное появление секций
+    const sections = Array.from(document.querySelectorAll('section'));
+    sections.forEach(s => s.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
+
+
+
